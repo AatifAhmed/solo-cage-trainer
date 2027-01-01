@@ -24,6 +24,14 @@ $('#rGrid').innerHTML = cells([
   ['And do not rely on fouls', 'Under official rules, the sixth team foul in a half gives a free shot from 10 m. Save them. Check your league\'s rule.'],
 ]);
 
+$('#dGrid').innerHTML = cells([
+  ['Delay', 'The nearest player slows the ball. Stand in the forward lane. You do not need to win it.'],
+  ['Deny', 'Everyone else runs goal-side through the middle. Close the pass across goal first.'],
+  ['Dictate', 'The presser looks at where team-mates are, then steers the ball. With no help yet, send it to the sideline.'],
+  ['Chase from behind', 'Beaten? Keep running at them. The manual notes that a dribbler who feels someone behind them gets distracted.'],
+  ['Press in numbers, or delay', 'Try to win it back at once only if a team-mate is close enough to help. Alone, just delay.'],
+]);
+
 const LEAKS = [['pass', 'Our pass was intercepted', 'Your leak is the pass, not the shot. Play fewer square passes in front of their players. Move before you receive, and use the lock as the way out.'],
   ['drib', 'We were tackled', 'Your leak is dribbling in the wrong place. Take players on wide and with the lock set. In the middle, use one or two touches.'],
   ['block', 'Our shot was blocked', 'You were right about the half chances. Use the three checks. Move the ball one touch to clear the lane, or recycle.'],
@@ -84,7 +92,8 @@ $('#src').innerHTML = [
   ['UEFA: football and futsal, the key differences', U + 'futsaleuro/news/02a1-1fb24e8f7cf0-770f187e1dd7-1000--football-vs-futsal-the-key-differences'],
   ['Italian federation: 2026 Champions League finals data', 'https://www.figc.it/en/figc/news/uefa-futsal-champions-league-2026-all-the-details-from-the-event-in-pesaro-from-statistics-to-sustainability-kf0cm8tm'],
   ['FIFA: futsal coaching manual, source of the "door lock" (PDF)', F + 'media/native/community-area-document/resources/futsal/FIFA_GFD_Futsal_Coaching_Manual_EN.pdf'],
+  ['Futsal: Technical & Tactical Concepts, source of the three team rules (free book, PDF)', 'https://www.futsalfocus.net/wp-content/uploads/2016/06/Futsal-Technical-Tactical-Concepts.pdf'],
   ['FIFA: recovery after losing the ball', F + 'en/game/tournaments/fifa-futsal-world-cup/recovery.php'],
 ].map(([t, u]) => `<li><a href="${u}" target="_blank" rel="noopener">${t}</a></li>`).join('');
-if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+toHash();
 }

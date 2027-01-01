@@ -3,6 +3,15 @@ const $ = s => document.querySelector(s);
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const store = { get(k, d) { try { return JSON.parse(localStorage.getItem('cage:' + k)) ?? d } catch { return d } }, set(k, v) { try { localStorage.setItem('cage:' + k, JSON.stringify(v)) } catch {} } };
 
+// Content is built by script, so the browser cannot find the #section itself. Jump now and again once images and fonts have loaded.
+function toHash() {
+  const go = () => document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' });
+  if (!location.hash) return;
+  let moved = false; for (const e of ['wheel', 'touchstart', 'keydown']) addEventListener(e, () => moved = true, { once: true, passive: true });
+  const again = () => document.fonts.ready.then(() => requestAnimationFrame(() => moved || go()));
+  go(); document.readyState === 'complete' ? again() : addEventListener('load', again, { once: true });
+}
+
 /* ---------- pitch boards ---------- */
 const at = (a, b, c, t) => c ? [(1-t)*(1-t)*a[0]+2*t*(1-t)*c[0]+t*t*b[0], (1-t)*(1-t)*a[1]+2*t*(1-t)*c[1]+t*t*b[1]] : [a[0]+(b[0]-a[0])*t, a[1]+(b[1]-a[1])*t];
 const ease = t => t < .5 ? 2*t*t : 1 - 2*(1-t)*(1-t);

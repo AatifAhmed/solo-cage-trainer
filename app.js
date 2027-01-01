@@ -71,5 +71,5 @@ $('#callGo').onclick = () => { calling = !calling; clearTimeout(timer); $('#call
 document.addEventListener('visibilitychange', () => { if (!document.hidden && (running || calling)) { lock = null; awake(true); } });
 
 build();
-if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+toHash();
 }
