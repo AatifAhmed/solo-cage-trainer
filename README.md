@@ -4,5 +4,8 @@ Solo futsal drills for a small turf cage with metal goals. It has animated pitch
 
 It is a static site with no build step. Open `index.html`, or serve the folder.
 
-- `drills.js`: all drills, team boards and videos.
-- `app.js`: diagram animation, timer and cue caller.
+- `index.html`, `app.js`: solo drills, keeper guide, timer and cue caller.
+- `school.html`, `school.js`: futsal shapes, patterns, defending, restarts and technique.
+- `drills.js`, `school-data.js`: all content and video links.
+- `boards.js`: diagram animation and drill cards, shared by both pages.
+- `check.js`: run `node check.js` to test the diagrams and links between content.
