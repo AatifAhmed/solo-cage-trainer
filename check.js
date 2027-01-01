@@ -1,12 +1,12 @@
 // Geometry and content checks: node check.js
 const fs = require('fs'), vm = require('vm');
-const c = vm.createContext({}); vm.runInContext(fs.readFileSync(__dirname + '/drills.js', 'utf8') + fs.readFileSync(__dirname + '/school-data.js', 'utf8') + ';this.o={VIDEOS,DRILLS,BOARDS,KEEPERS,SCHOOL,TECH,WATCH}', c);
+const c = vm.createContext({}); vm.runInContext(fs.readFileSync(__dirname + '/drills.js', 'utf8') + fs.readFileSync(__dirname + '/school-data.js', 'utf8') + fs.readFileSync(__dirname + '/plan-data.js', 'utf8') + ';this.o={COUNTER,ADAPT,VIDEOS,DRILLS,BOARDS,KEEPERS,SCHOOL,TECH,WATCH}', c);
 const src = fs.readFileSync(__dirname + '/boards.js', 'utf8'); const fn = src.slice(src.indexOf('function compile'), src.indexOf('function pathD'));
 vm.runInContext(fn + ';this.compile=compile', c);
-const { VIDEOS, DRILLS, BOARDS, KEEPERS, SCHOOL, TECH, WATCH } = c.o; const ids = new Set(); let bad = 0; const fail = m => { bad++; console.log('FAIL', m); };
-const used = new Set(['q09HTybzyD0', 'n42Yzw36xes']); // used directly in school.js
+const { COUNTER, ADAPT, VIDEOS, DRILLS, BOARDS, KEEPERS, SCHOOL, TECH, WATCH } = c.o; const ids = new Set(); let bad = 0; const fail = m => { bad++; console.log('FAIL', m); };
+const used = new Set(['q09HTybzyD0', 'n42Yzw36xes', 'qbm1cj4FXl4', 'BdQ8P9yFzQU', 'DCX9heQSI44', 'd9UJVLLIPuE']); // used directly in school.js and match-plan.js
 WATCH.forEach(w => w.videos.forEach(v => { used.add(v); if (!VIDEOS[v]) fail('watch ' + v); }));
-for (const d of [...DRILLS, ...BOARDS, ...KEEPERS, ...SCHOOL, ...TECH]) {
+for (const d of [...DRILLS, ...BOARDS, ...KEEPERS, ...SCHOOL, ...TECH, ...COUNTER, ...ADAPT]) {
   if (ids.has(d.id)) fail('duplicate id ' + d.id); ids.add(d.id);
   if (d.solo && !DRILLS.some(x => x.id === d.solo[0])) fail(d.id + ' bad solo link');
   (d.videos || []).forEach(v => { used.add(v); if (!VIDEOS[v]) fail(d.id + ' missing video ' + v); });
@@ -25,4 +25,4 @@ for (const d of [...DRILLS, ...BOARDS, ...KEEPERS, ...SCHOOL, ...TECH]) {
   });
 }
 for (const v in VIDEOS) if (!used.has(v)) console.log('unused', v);
-console.log(bad ? bad + ' failures' : `OK: ${DRILLS.length} drills, ${BOARDS.length + SCHOOL.length + KEEPERS.length} boards, ${TECH.length} techniques, ${used.size} videos`); process.exit(bad ? 1 : 0);
+console.log(bad ? bad + ' failures' : `OK: ${DRILLS.length} drills, ${BOARDS.length + SCHOOL.length + KEEPERS.length + COUNTER.length + ADAPT.length} boards, ${TECH.length} techniques, ${used.size} videos`); process.exit(bad ? 1 : 0);
