@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en-AU"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Solo cage trainer</title>
+<meta name="description" content="Solo futsal drills for a small turf cage, with animated pitch diagrams, a session timer and video links.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23115c3a'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23fff'/%3E%3Cpath d='M16 11l5 3.6-2 5.8h-6l-2-5.8z' fill='%23115c3a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<header class="band top">
+  <div class="head"><h1>Solo cage trainer</h1>
+  <nav class="scroll" aria-label="Sections"><a href="#session">Session</a><a href="#finish">Finishing</a><a href="#dribble">Dribbling</a><a href="#build">Build-up</a><a href="#juggle">Juggling</a><a href="#scrap">Tackles</a><a href="#boards">Team boards</a></nav></div>
+  <section id="session" aria-label="Session">
+    <div class="stage"><div id="sBoard"></div></div>
+    <div class="side">
+      <fieldset><legend>Time today</legend><div class="seg" id="mins"></div></fieldset>
+      <label for="focus">Focus</label><select id="focus"></select>
+      <div class="now"><h2 id="sName"></h2><p id="sCue"></p></div>
+      <div class="clock"><output id="time">5:00</output>
+        <div class="btns"><button id="prev" aria-label="Previous block">Back</button><button id="go" class="main">Start</button><button id="next" aria-label="Next block">Next</button></div></div>
+      <ol id="plan"></ol>
+    </div>
+  </section>
+</header>
+<main>
+  <section class="band tip"><p><b>Set up.</b> Bring one ball, four cones and a full sports bag. The bag is your keeper or defender. Rebounds off metal come back fast, so hit close-range reps at half power.</p></section>
+  <section class="band caller" id="caller">
+    <div><h2>Cue caller</h2><p>Your drills need decisions, and a cone never makes one. Prop up your phone with the sound on. The caller shouts at random moments and you react.</p></div>
+    <div class="callbox"><output id="call" aria-live="assertive">Ready</output>
+      <div class="row"><label for="callSet">Calls for</label><select id="callSet"></select></div>
+      <div class="row"><label for="gap">Seconds between calls</label><select id="gap"><option value="4">3 to 5</option><option value="7" selected>5 to 9</option><option value="12">9 to 15</option></select></div>
+      <button id="callGo" class="main">Start calling</button></div>
+  </section>
+  <div id="areas"></div>
+  <section class="band boards" id="boards"><h2>Break the U with your team</h2>
+    <p class="why">Passing round the back is fine while it moves defenders. It fails when nobody threatens the space behind them. Show these four boards to your team. In each one, orange is you.</p>
+    <div class="grid two" id="bGrid"></div>
+    <div class="rules"><h3>Three rules to agree before kick-off</h3><ul><li><b>Look forward first.</b> The fixo checks the pivot before every sideways pass.</li><li><b>Two sideways passes, then a change.</b> Someone drops, runs or drives at a defender.</li><li><b>Pass and leave.</b> Nobody stands still after a pass. An empty space is an option for someone else.</li></ul></div>
+  </section>
+  <section class="band week"><h2>A simple week</h2><div class="days">
+    <div><h3>Day 1, 45 min</h3><p>Finishing focus. Fresh legs help you poke at speed.</p></div>
+    <div><h3>Day 2, 45 min</h3><p>Dribbling focus. Take full rests. Slow reps train slow moves.</p></div>
+    <div><h3>Day 3, 30 min</h3><p>Mixed focus, with the cue caller on. Avoid hard bounds the day before a match.</p></div></div>
+    <p class="why">Cones cannot tackle you back. Once a fortnight, ask one friend for 15 minutes of 1v1 and shoulder-to-shoulder duels. Nothing solo replaces that for dribbling or riding tackles.</p></section>
+</main>
+<footer class="band"><p>Best scores stay in this browser only. Videos belong to their creators and open on YouTube.</p></footer>
+<script src="drills.js"></script><script src="app.js"></script>
+</body></html>
