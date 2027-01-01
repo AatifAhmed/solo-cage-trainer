@@ -26,7 +26,7 @@ button.main{background:var(--pop);border-color:var(--pop);color:#1d0b00}
 #plan button{width:100%;display:flex;justify-content:space-between;text-align:start;border:0;padding:8px 10px;font-weight:500}
 #plan button[aria-current]{background:var(--turf2);font-weight:600}#plan .done{opacity:.72;text-decoration:line-through}
 .board{position:relative}.board svg{display:block;width:100%;height:auto;border-radius:10px}
-.board button{position:absolute;right:4%;top:6%;min-height:44px;padding:4px 12px;background:#0d4a2ee6;color:#fff;border:0;font-size:14px}
+.ctl{position:absolute;right:4%;top:6%;display:flex;gap:6px}.board button{min-height:44px;padding:4px 12px;background:#0d4a2ee6;color:#fff;border:0;font-size:14px}
 .say{min-height:3.1em;padding:8px 2px 0;font-weight:500}.top .say{font-size:20px;min-height:3em}
 .board text{font:600 11px Barlow,sans-serif;fill:#fff;text-anchor:middle}
 .tip{background:var(--pop);color:#1d0b00;padding-block:18px}.tip p{max-width:none}

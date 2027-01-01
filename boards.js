@@ -11,6 +11,7 @@ function toHash() {
   const again = () => document.fonts.ready.then(() => requestAnimationFrame(() => moved || go()));
   go(); document.readyState === 'complete' ? again() : addEventListener('load', again, { once: true });
 }
+let autoplay = !still || store.get('play', false);
 
 /* ---------- pitch boards ---------- */
 const at = (a, b, c, t) => c ? [(1-t)*(1-t)*a[0]+2*t*(1-t)*c[0]+t*t*b[0], (1-t)*(1-t)*a[1]+2*t*(1-t)*c[1]+t*t*b[1]] : [a[0]+(b[0]-a[0])*t, a[1]+(b[1]-a[1])*t];
@@ -80,11 +81,15 @@ function loop(now) { for (const a of live.values()) if (a.on && !a.paused) { con
 function mount(el, d, onStep) {
   const old = el.querySelector('.board'); if (old) { seen.unobserve(old); live.delete(old); }
   const id = ++uid;
-  el.innerHTML = `<div class="board"><svg role="img" aria-label="Diagram: ${d.name}" viewBox="${d.juggle ? '0 0 300 190' : '-10 -10 320 200'}"></svg><button>${still ? 'Next step' : 'Pause'}</button></div>`;
-  const box = el.firstChild, svg = box.firstChild, btn = box.lastChild;
+  el.innerHTML = `<div class="board"><svg role="img" aria-label="Diagram: ${d.name}" viewBox="${d.juggle ? '0 0 300 190' : '-10 -10 320 200'}"></svg><div class="ctl">${still ? '<button data-step>Next step</button>' : ''}<button data-play></button></div></div>`;
+  const box = el.firstChild, svg = box.firstChild, btn = box.querySelector('[data-play]'), next = box.querySelector('[data-step]');
   const a = (d.juggle ? juggler : player)(svg, d, id, onStep);
-  a.on = false; a.last = 0; a.paused = still;
-  btn.onclick = () => { if (still) return a.step(); a.paused = !a.paused; a.last = 0; btn.textContent = a.paused ? 'Play' : 'Pause'; };
+  a.on = false; a.last = 0;
+  a.pause = p => { a.paused = p; a.last = 0; btn.textContent = p ? 'Play' : 'Pause'; if (next) next.hidden = !p; };
+  a.pause(!autoplay);
+  if (next) next.onclick = () => a.step();
+  // With Reduce Motion on, one press of Play starts every board, and the choice is saved.
+  btn.onclick = () => { const p = !a.paused; if (!still) return a.pause(p); autoplay = !p; store.set('play', autoplay); live.forEach(x => x.pause(p)); };
   live.set(box, a); seen.observe(box);
 }
 
@@ -103,7 +108,7 @@ function player(svg, d, id, onStep) {
   const HOLD = 1100;
   function enter(n) { i = n; t = 0; if (!n) for (const k in start) put(k, start[k]); groups.forEach((g, j) => g.style.opacity = j === i ? 1 : j < i ? .4 : .13); onStep?.(i, steps[i].text); }
   function draw(f) { for (const r of steps[i].tracks) put(r.who, at(r.from, r.to, r.c, r.style === 's' ? f : ease(f)), r.style === 'l' ? 1 + Math.sin(f*Math.PI)*.8 : 1); }
-  enter(0); if (still) draw(1);
+  enter(0); if (!autoplay) draw(1);
   return { tick(dt) { t += dt; const s = steps[i]; draw(Math.max(0, Math.min(1, (t-350)/s.ms))); if (t > 350 + s.ms + HOLD + (i === steps.length-1 ? 700 : 0)) enter((i+1) % steps.length); },
            step() { enter((i+1) % steps.length); draw(1); } };
 }
